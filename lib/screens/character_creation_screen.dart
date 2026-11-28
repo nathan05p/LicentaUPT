@@ -79,7 +79,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         children: [
           // 1. Immersive Background
           const MedievalBackground(
-            imagePath: 'assets/images/background-withPeople.png',
+            imagePath: 'assets/images/main_hall_bg.jpg',
             opacity: 0.6,
           ),
 
@@ -99,7 +99,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                       letterSpacing: 4,
                       fontWeight: FontWeight.bold,
                     ),
-                  ).animate().fadeIn().tracking(begin: 10, end: 4),
+                  ).animate().fadeIn(),
                   
                   const SizedBox(height: 16),
                   

@@ -58,7 +58,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         children: [
           // 1. Dynamic Background with the "Alive" Image
           const MedievalBackground(
-            imagePath: 'assets/images/background-withPeople.png',
+            imagePath: 'assets/images/main_hall_bg.jpg',
             opacity: 0.5,
           ),
 

@@ -3,6 +3,7 @@ import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 class NotificationService {
   static final NotificationService instance = NotificationService._internal();
@@ -14,6 +15,11 @@ class NotificationService {
 
   Future<void> init() async {
     if (_initialized) return;
+    if (kIsWeb) {
+      _enabled = false;
+      _initialized = true;
+      return;
+    }
 
     tz.initializeTimeZones();
 
@@ -32,6 +38,7 @@ class NotificationService {
   }
 
   Future<void> setEnabled(bool enabled) async {
+    if (kIsWeb) return;
     _enabled = enabled;
     if (!enabled) {
       await _plugin.cancelAll();
@@ -44,6 +51,7 @@ class NotificationService {
   bool get isEnabled => _enabled;
 
   Future<void> requestPermissions() async {
+    if (kIsWeb) return;
     if (Platform.isIOS) {
       await _plugin
           .resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>()
@@ -56,7 +64,7 @@ class NotificationService {
   }
 
   Future<void> _rescheduleAll() async {
-    if (!_enabled) return;
+    if (kIsWeb || !_enabled) return;
     await _plugin.cancelAll();
 
     // The Dawn Breaks (Daily 9 AM)
